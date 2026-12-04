@@ -58,6 +58,7 @@ LAYERED_PACKAGES=(
     nss-tools # certutil: add CAs to ~/.pki/nssdb for Chromium/Electron apps
     pinentry-gnome3 # GPG passphrase prompt
     conky # lightweight desktop widgets (e.g. Claude widget from the dotfiles)
+    socat
     steam-devices # udev rules so Steam (Flatpak, optional) can use controllers/VR
     mate-polkit # password prompts for admin actions in the sway session
     tuned-ppd # power profiles (powerprofilesctl), backed by tuned
