@@ -22,39 +22,14 @@ set $term alacritty
 set $menu sh -c 'mkdir -p ~/.cache/kickoff && exec kickoff --from-path --from-file /etc/kickoff/commands --history ~/.cache/kickoff/default.csv'
 
 
-# Custom Workspace Layout on Login
-set $ws1 "1:term"
-set $ws2 "2:web"
-set $ws3 "3:chat"
-set $ws4 "4:email"
-set $ws10 "10:passwd"
-
-# Assign apps to workspaces
-# Output names
-set $work_dell "Dell Inc. DELL P3425WE BF7SY54"
-set $home_left "LG Electronics LG HDR 4K 107NTGYAD943"
-set $home_right "LG Electronics LG HDR 4K 0x0003BC76"
-set $laptop eDP-1
-
-# Workspace output preferences
-# Sway uses the first currently available output.
-workspace $ws1 output $work_dell $home_left $laptop
-workspace $ws10 output $home_right $laptop
-workspace $ws2 output $home_right $laptop
-workspace $ws3 output $home_right $laptop
-workspace $ws4 output $laptop
-
-# App placement rules
-for_window [app_id="(?i)alacritty"] move to workspace $ws1
-for_window [app_id="(?i)firefox"] move to workspace $ws2
-# Flatpak/Electron apps: match Wayland app_id or X11 class, case-insensitive
-for_window [app_id="(?i)element"] move to workspace $ws3
-for_window [class="(?i)element"] move to workspace $ws3
-for_window [app_id="im\.riot\.Riot"] move to workspace $ws3
-for_window [app_id="(?i)thunderbird"] move to workspace $ws4
-for_window [class="(?i)thunderbird"] move to workspace $ws4
-for_window [app_id="(?i)bitwarden"] move to workspace $ws10
-for_window [class="(?i)bitwarden"] move to workspace $ws10
+# Workspaces 1-10. Workspace names, monitor assignments and app placement
+# rules are personal: put them in your own ~/.config/sway/config (dotfiles),
+# see doc/monitors.md.
+set $ws1 1
+set $ws2 2
+set $ws3 3
+set $ws4 4
+set $ws10 10
 
 ### Output configuration
 #
@@ -293,18 +268,11 @@ bar {
     }
 }
 
-# Autostart apps once at login (for_window rules above place them on their workspaces)
-exec alacritty
-exec firefox
-# Element fails if started before the keyring/portal are ready
-exec sh -c 'sleep 5; exec flatpak run im.riot.Riot --password-store=gnome-libsecret'
-exec flatpak run org.mozilla.Thunderbird
-exec flatpak run com.bitwarden.desktop
-# Focus $ws1 once the apps are placed
-exec sh -c 'sleep 1; swaymsg workspace 1:term'
+# No apps are started at login by default; add `exec <app>` lines to your own
+# ~/.config/sway/config.
 
-# Load custom screen setups 
-# Prefer the user's kanshi profile, fall back to the system one
-exec_always sh -c 'c=~/.config/kanshi/config; [ -f "$c" ] || c=/etc/kanshi/config; pkill -x kanshi; exec kanshi -c "$c"'
+# Monitor layouts are personal: kanshi only runs if you have your own profiles
+# in ~/.config/kanshi/config (doc/monitors.md)
+exec_always sh -c '[ -f ~/.config/kanshi/config ] || exit 0; pkill -x kanshi; exec kanshi -c ~/.config/kanshi/config'
 
 include /etc/sway/config.d/*

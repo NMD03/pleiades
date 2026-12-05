@@ -6,6 +6,9 @@
 #   pleiades-setup incus ...    run only the given steps (also optional ones)
 #   pleiades-setup --list       list available steps
 #
+#   PLEIADES_DOTFILES=<git url> pleiades-setup   also clone and apply your dotfiles
+#                                                (a Makefile repo, see doc/first_boot.md)
+#
 # Every step is safe to re-run: it checks first and skips work already done.
 #
 # Adding a step:
@@ -30,7 +33,7 @@ OPTIONAL_STEPS=(
     steam
 )
 
-DOTFILES_REPO="https://github.com/NMD03/dotfiles"
+DOTFILES_REPO="${PLEIADES_DOTFILES:-}" # your dotfiles repo; the step is skipped without it
 DOTFILES_DIR="$HOME/.dotfiles"
 DISTROBOX_FILE="$HOME/.config/distrobox/assemble.ini"
 DISTROBOX_IMAGES=(fedora ubuntu) # box "<name>-dev" is committed as localhost/<name>
@@ -53,6 +56,9 @@ step_shell() {
 step_dotfiles() {
     if [[ -d "$DOTFILES_DIR" ]]; then
         skip "$DOTFILES_DIR exists, not cloning"
+    elif [[ -z $DOTFILES_REPO ]]; then
+        skip "no dotfiles: run with PLEIADES_DOTFILES=<git url> to clone and apply them"
+        return
     else
         git clone --recurse-submodules "$DOTFILES_REPO" "$DOTFILES_DIR"
     fi
@@ -109,8 +115,8 @@ step_podman() {
 
 step_distrobox() {
     if [[ ! -f "$DISTROBOX_FILE" ]]; then
-        echo "    $DISTROBOX_FILE not found, run the dotfiles step first" >&2
-        return 1
+        skip "$DISTROBOX_FILE not found (comes from your dotfiles)"
+        return
     fi
     distrobox assemble create --file "$DISTROBOX_FILE"
 
@@ -162,7 +168,8 @@ step_steam() {
 REBOOT_NEEDED=0
 
 usage() {
-    sed -n '3,8p' "$0" | sed 's/^# \{0,1\}//'
+    # header comment up to (not including) the "Every step" paragraph
+    sed -n '3,/^# Every step/p' "$0" | sed '$d; s/^# \{0,1\}//'
 }
 
 main() {

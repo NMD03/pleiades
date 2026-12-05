@@ -22,7 +22,21 @@ Sway is used as desktop environment using the following additional software:
 
 ## Config
 
-After initial boot a minimal working sway config is used. Later this config can be overwritten using the dotfiles-repo or any other custom config file.
+The image ships a neutral, working Sway setup (`/etc/sway/config`): keybindings,
+bar, lock screen, settings windows, plain workspaces 1-10, no apps at login.
+
+Everything personal goes into your own config, which replaces the system one:
+
+| Personal | Where |
+|---|---|
+| workspace names, monitor assignments, app placement and autostart | `~/.config/sway/config` |
+| monitor layouts | `~/.config/kanshi/config` ([monitors.md](./monitors.md)) |
+| launcher entries | `~/.config/kickoff/commands` |
+| Flatpak apps | `~/.config/pleiades/flatpaks` ([first_boot.md](./first_boot.md)) |
+| editor (Neovim) | `~/.config/nvim` |
+
+Keeping these in a dotfiles repo lets `pleiades-setup` apply them on a new
+install (`PLEIADES_DOTFILES=<git url>`).
 
 ## Monitors
 

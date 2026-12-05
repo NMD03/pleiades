@@ -1,3 +1,0 @@
-return {
---   "tamarin-prover/editors",
-}

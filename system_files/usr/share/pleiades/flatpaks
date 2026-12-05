@@ -1,7 +1,3 @@
-com.spotify.Client
-com.discordapp.Discord
+# Default Flatpaks for a new Pleiades install (install_pleiades_flatpak).
+# Your own list in ~/.config/pleiades/flatpaks replaces this one.
 io.github.flattool.Warehouse
-com.bitwarden.desktop
-im.riot.Riot
-org.mozilla.Thunderbird
-io.podman_desktop.PodmanDesktop

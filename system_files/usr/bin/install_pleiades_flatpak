@@ -1,11 +1,26 @@
 #!/usr/bin/env bash
+#
+# Install Flatpaks from Flathub. Uses your own list if it exists
+# (~/.config/pleiades/flatpaks, e.g. from your dotfiles), otherwise the
+# image default (/usr/share/pleiades/flatpaks). One app ID per line, # comments.
+
 set -euo pipefail
+
+LIST="$HOME/.config/pleiades/flatpaks"
+[[ -f $LIST ]] || LIST=/usr/share/pleiades/flatpaks
 
 flatpak remote-add --if-not-exists flathub \
     https://dl.flathub.org/repo/flathub.flatpakrepo
 
-xargs -a /usr/share/pleiades/flatpaks \
-    flatpak install -y flathub
+mapfile -t apps < <(grep -vE '^[[:space:]]*(#|$)' "$LIST")
+if [[ ${#apps[@]} -eq 0 ]]; then
+    echo "No Flatpaks listed in $LIST"
+    exit 0
+fi
+echo "Installing Flatpaks from $LIST"
+flatpak install -y flathub "${apps[@]}"
 
 # Element (Electron) needs direct access to the keyring's Secret Service
-flatpak override --user --talk-name=org.freedesktop.secrets im.riot.Riot
+if printf '%s\n' "${apps[@]}" | grep -qx im.riot.Riot; then
+    flatpak override --user --talk-name=org.freedesktop.secrets im.riot.Riot
+fi

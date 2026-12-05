@@ -81,8 +81,8 @@ to copy into the steps below.
    not the connector (`DP-2`), so the profile works on any port. The laptop
    screen is usually `eDP-1`.
 
-2. Add a profile to `~/.config/kanshi/config` (falls back to
-   `/etc/kanshi/config` if you don't have one):
+2. Add a profile to `~/.config/kanshi/config` (the image ships no profiles;
+   kanshi only runs once this file exists, best kept in your dotfiles):
 
    ```
    profile desk {
