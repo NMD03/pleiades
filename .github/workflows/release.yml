@@ -1,0 +1,143 @@
+---
+# Promote an already built and tested image to a version, without rebuilding.
+#
+#   git tag -s v1.0.0 -m "Pleiades 1.0.0" && git push origin v1.0.0
+#
+# tags the image currently at :latest (or the `source` given when run by hand)
+# as :1.0.0 and :1.0, checks its signature and creates a GitHub release.
+# The image is not rebuilt, so :1.0.0 is exactly the image that was tested.
+# Signatures are stored per digest, so the existing signature from build.yml
+# also covers the new tags; nothing needs to be signed again.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing git tag to release, e.g. v1.0.0"
+        required: true
+      source:
+        description: "Image to promote: a tag (latest, dev, 20261205) or a digest (sha256:...)"
+        required: false
+        default: "latest"
+
+env:
+  IMAGE: "ghcr.io/${{ github.repository_owner }}/${{ github.event.repository.name }}"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Promote image and create release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write   # create the GitHub release
+      packages: write   # add tags to the image on ghcr.io
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+
+      - name: Versions
+        id: version
+        env:
+          GIT_TAG: ${{ inputs.tag || github.ref_name }}
+          SOURCE: ${{ inputs.source || 'latest' }}
+        run: |
+          set -euo pipefail
+          # v1.2.3 -> 1.2.3 and 1.2; anything else is rejected
+          if [[ ! $GIT_TAG =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            echo "::error::tag must look like v1.2.3, got '$GIT_TAG'"
+            exit 1
+          fi
+          {
+            echo "git_tag=$GIT_TAG"
+            echo "version=${BASH_REMATCH[1]}.${BASH_REMATCH[2]}.${BASH_REMATCH[3]}"
+            echo "minor=${BASH_REMATCH[1]}.${BASH_REMATCH[2]}"
+          } >> "$GITHUB_OUTPUT"
+          # registry paths must be lowercase
+          echo "IMAGE=${IMAGE,,}" >> "$GITHUB_ENV"
+          if [[ $SOURCE == sha256:* ]]; then
+            echo "source_ref=${IMAGE,,}@$SOURCE" >> "$GITHUB_OUTPUT"
+          else
+            echo "source_ref=${IMAGE,,}:$SOURCE" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Resolve source digest
+        id: source
+        env:
+          SOURCE_REF: ${{ steps.version.outputs.source_ref }}
+        run: |
+          set -euo pipefail
+          digest=$(skopeo inspect --format '{{.Digest}}' "docker://$SOURCE_REF")
+          echo "Promoting $SOURCE_REF ($digest)"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: 'v2.6.3'
+
+      # Never release an image that installed systems would refuse
+      - name: Verify signature
+        env:
+          DIGEST: ${{ steps.source.outputs.digest }}
+        run: cosign verify --key cosign.pub "$IMAGE@$DIGEST" > /dev/null
+
+      - name: Add version tags
+        env:
+          DIGEST: ${{ steps.source.outputs.digest }}
+          VERSION: ${{ steps.version.outputs.version }}
+          MINOR: ${{ steps.version.outputs.minor }}
+        run: |
+          set -euo pipefail
+          # same registry and repository: only the manifest is written, no layers are copied
+          for tag in "$VERSION" "$MINOR"; do
+            skopeo copy --all --preserve-digests "docker://$IMAGE@$DIGEST" "docker://$IMAGE:$tag"
+          done
+          # check the new tags point at the promoted image
+          for tag in "$VERSION" "$MINOR"; do
+            test "$(skopeo inspect --format '{{.Digest}}' "docker://$IMAGE:$tag")" = "$DIGEST"
+          done
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GIT_TAG: ${{ steps.version.outputs.git_tag }}
+          DIGEST: ${{ steps.source.outputs.digest }}
+          VERSION: ${{ steps.version.outputs.version }}
+          MINOR: ${{ steps.version.outputs.minor }}
+          SOURCE_REF: ${{ steps.version.outputs.source_ref }}
+        run: |
+          set -euo pipefail
+          cat > notes.md <<EOF
+          ## Image
+
+          | Tag | Image |
+          |---|---|
+          | \`$VERSION\` (fixed) | \`$IMAGE:$VERSION\` |
+          | \`$MINOR\` (follows $MINOR.x) | \`$IMAGE:$MINOR\` |
+
+          Promoted from \`$SOURCE_REF\` without rebuilding. Digest: \`$DIGEST\`
+
+          Pin a system to this version:
+
+          \`\`\`bash
+          sudo bootc switch --enforce-container-sigpolicy $IMAGE:$VERSION
+          \`\`\`
+
+          Verify the signature by hand: \`cosign verify --key cosign.pub $IMAGE:$VERSION\`
+          EOF
+          gh release create "$GIT_TAG" --verify-tag --title "Pleiades $VERSION" \
+            --notes-file notes.md --generate-notes

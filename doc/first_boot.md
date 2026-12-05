@@ -89,12 +89,30 @@ podman commit fedora-dev localhost/fedora
 podman commit ubuntu-dev localhost/ubuntu
 ```
 
-## Create project specific boxes:
+New project boxes, the `tools` box and exporting tools to the host:
+see [distrobox.md](./distrobox.md).
+
+# Backups (optional)
+
+Not part of the default steps. Installs the Backrest backup UI, see
+[backup.md](./backup.md):
+
 ```
-distrobox create \
-    --name <project-name> \
-    --image localhost/<OS>
+pleiades-setup backrest
 ```
+
+# Steam (optional)
+
+Not part of the default steps. Installs Steam as Flatpak
+(`com.valvesoftware.Steam`); controller support comes from the
+`steam-devices` rules already in the image:
+
+```
+pleiades-setup steam
+```
+
+For Windows games enable Steam Play (Proton) in Steam's settings. Needs Intel
+or AMD graphics; NVIDIA requires an NVIDIA-enabled base image.
 
 # Reboot
 ```

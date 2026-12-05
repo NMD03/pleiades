@@ -18,6 +18,7 @@ Pleiades handles monitors with two tools:
 | `$mod+Ctrl+←/→/↑/↓` | Move focus to the screen in that direction |
 | `$mod+Ctrl+Shift+←/→/↑/↓` | Move the current workspace to the screen in that direction |
 | `$mod+Shift+m` | Move the focused window to the next screen |
+| `$mod+Shift+d` | Open wdisplays to arrange screens with the mouse |
 
 ### Windows and workspaces
 
@@ -60,9 +61,17 @@ pleiades-mirror eDP-1 HDMI-A-1   # mirror eDP-1 onto HDMI-A-1
 While mirroring, the target screen is covered by the mirror window, so it
 can't be used for other windows.
 
+## Arranging screens with the mouse (wdisplays)
+
+`$mod+Shift+d` opens **wdisplays**: drag screens into position, set
+resolution, scale and rotation, then **Apply**. The change lasts until the
+next login or until a kanshi profile is applied. To keep it, save it as a
+kanshi profile: wdisplays shows the output names, modes, positions and scales
+to copy into the steps below.
+
 ## Saving a layout (kanshi profile)
 
-1. Plug in the monitors and list them:
+1. Plug in the monitors and arrange them (e.g. with wdisplays), then list them:
 
    ```bash
    swaymsg -t get_outputs

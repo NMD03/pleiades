@@ -35,6 +35,17 @@ LAYERED_PACKAGES=(
     incus
     incus-client
     incus-tools
+    # VMs: Incus (`incus launch --vm`) and plain QEMU
+    qemu-kvm-core
+    qemu-system-x86-core
+    edk2-ovmf # UEFI firmware
+    incus-agent # `incus exec`/file transfer inside VMs
+    swtpm # virtual TPM
+    virtiofsd # share host folders into VMs
+    qemu-img
+    qemu-ui-gtk # QEMU window on the desktop
+    qemu-ui-opengl
+    qemu-audio-pipewire
     container-selinux
     docker-compose # for `podman compose`, talks to podman.socket
     shadow-utils
@@ -44,6 +55,13 @@ LAYERED_PACKAGES=(
     gnome-keyring
     gnome-keyring-pam # unlocks the keyring at greetd login (see /usr/lib/pam.d/greetd)
     libsecret
+    nss-tools # certutil: add CAs to ~/.pki/nssdb for Chromium/Electron apps
+    pinentry-gnome3 # GPG passphrase prompt
+    conky # lightweight desktop widgets (e.g. Claude widget from the dotfiles)
+    socat
+    steam-devices # udev rules so Steam (Flatpak, optional) can use controllers/VR
+    mate-polkit # password prompts for admin actions in the sway session
+    tuned-ppd # power profiles (powerprofilesctl), backed by tuned
 )
 
 dnf5 install --setopt=install_weak_deps=False -y "${LAYERED_PACKAGES[@]}"
@@ -62,4 +80,5 @@ fi
 
 # --- enable services ---
 systemctl enable incus.service
+systemctl enable tuned.service tuned-ppd.service
 getent group incus-admin || groupadd -r incus-admin
