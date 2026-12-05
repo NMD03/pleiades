@@ -11,6 +11,8 @@ Sway is used as desktop environment using the following additional software:
 - firefox (default browser)
 - grim (screenshots)
 - brightnessctl (adjusting brigthness)
+- pavucontrol (audio: devices, volume per app, input/output, headset profiles; `$mod+Shift+a`)
+- wdisplays (arrange screens with the mouse; `$mod+Shift+d`, see [monitors.md](./monitors.md))
 - mate-polkit (password dialog for admin actions, started from `/etc/sway/config.d/50-polkit-agent.conf`)
 - tuned-ppd (power profiles: `powerprofilesctl list`, `powerprofilesctl set power-saver|balanced|performance`)
 

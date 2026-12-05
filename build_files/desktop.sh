@@ -5,6 +5,8 @@ DESKTOP_PACKAGES=(
     sway 
     sway-systemd # starts graphical-session.target, required by xdg-desktop-portal
     wl-mirror # screen mirroring, see pleiades-mirror
+    pavucontrol # audio devices/volumes per app ($mod+Shift+a)
+    wdisplays # arrange screens with the mouse ($mod+Shift+d)
     swaybg 
     gtklock # lock screen, styled in /etc/xdg/gtklock/style.css
     swayidle 

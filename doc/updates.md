@@ -142,11 +142,18 @@ that contains the files above:
 
 ```bash
 sudo bootc switch --enforce-container-sigpolicy ghcr.io/nmd03/pleiades:dev   # or :latest
-sudo bootc status | grep -i image     # shows ostree-image-signed:docker://...
+sudo reboot
 ```
 
-`ostree-unverified-registry:` in `bootc status` means updates are **not**
-checked; `ostree-image-signed:` means they are. With verification on, an
+Check it (`bootc status` itself only shows the image name):
+
+```bash
+rpm-ostree status | grep -iE "ostree-(image-signed|unverified)"
+sudo bootc status --format=json | jq '.status.booted.image.image'   # "signature": "containerPolicy"
+```
+
+`ostree-unverified-registry:` means updates are **not** checked;
+`ostree-image-signed:` (JSON: `"signature": "containerPolicy"`) means they are. With verification on, an
 unsigned or wrongly signed image is refused:
 
 ```
