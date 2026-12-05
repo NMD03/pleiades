@@ -1,0 +1,4 @@
+# Fetch the cosign signatures stored next to the Pleiades images on ghcr.io
+docker:
+  ghcr.io/nmd03/pleiades:
+    use-sigstore-attachments: true

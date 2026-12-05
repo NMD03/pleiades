@@ -87,14 +87,15 @@ stages the broken image again.
 ## Switch to another tag or image
 
 ```bash
-sudo bootc switch ghcr.io/nmd03/pleiades:dev            # follow dev
-sudo bootc switch ghcr.io/nmd03/pleiades:latest         # back to main
-sudo bootc switch ghcr.io/nmd03/pleiades:dev.20261122   # pin a snapshot
+sudo bootc switch --enforce-container-sigpolicy ghcr.io/nmd03/pleiades:dev            # follow dev
+sudo bootc switch --enforce-container-sigpolicy ghcr.io/nmd03/pleiades:latest         # back to main
+sudo bootc switch --enforce-container-sigpolicy ghcr.io/nmd03/pleiades:dev.20261122   # pin a snapshot
 sudo reboot
 ```
 
 `switch` downloads the image, stages it and from then on `bootc upgrade`
-follows the new tag. Add `--apply` to reboot immediately.
+follows the new tag. Add `--apply` to reboot immediately. Always pass
+`--enforce-container-sigpolicy`, see [Signature verification](#signature-verification).
 
 For another tag of the same image there is a shortcut:
 
@@ -118,7 +119,47 @@ sudo reboot
 ```
 
 Switch back to the registry afterwards
-(`sudo bootc switch ghcr.io/nmd03/pleiades:dev`), otherwise there are no updates.
+(`sudo bootc switch --enforce-container-sigpolicy ghcr.io/nmd03/pleiades:dev`),
+otherwise there are no updates. Local images are not signed, so this is the
+only case without signature verification.
+
+## Signature verification
+
+CI signs every image with cosign (private key: repository secret
+`SIGNING_SECRET`, public key: [`cosign.pub`](../cosign.pub)). The image ships
+everything needed to check that signature before an update is installed:
+
+| File | Purpose |
+|---|---|
+| `/etc/pki/containers/pleiades.pub` | copy of `cosign.pub` |
+| `/etc/containers/registries.d/pleiades.yaml` | fetch the signatures stored next to the image on ghcr.io |
+| `/etc/containers/policy.json` | rule for `ghcr.io/nmd03/pleiades`: only images signed with that key (added by `build_files/signing.sh`) |
+
+Verification is used when the system follows the image with
+`--enforce-container-sigpolicy`. New installs do this already (kickstart in
+`disk_config/iso.toml`). Existing installs, once, after updating to an image
+that contains the files above:
+
+```bash
+sudo bootc switch --enforce-container-sigpolicy ghcr.io/nmd03/pleiades:dev   # or :latest
+sudo bootc status | grep -i image     # shows ostree-image-signed:docker://...
+```
+
+`ostree-unverified-registry:` in `bootc status` means updates are **not**
+checked; `ostree-image-signed:` means they are. With verification on, an
+unsigned or wrongly signed image is refused:
+
+```
+Source image rejected: None of the signatures were accepted
+```
+
+Check a published image by hand: `cosign verify --key cosign.pub ghcr.io/nmd03/pleiades:dev`.
+
+**Changing the signing key** (new `cosign.pub` and CI secret): ship the new
+public key in an image signed with the **old** key first (e.g. as a second
+entry in `keyPaths` in `build_files/signing.sh`), update all systems, then
+switch CI to the new key. Otherwise installed systems refuse the first image
+signed with the new key.
 
 ## What survives updates
 
