@@ -1,6 +1,6 @@
 # Backrest (web UI + scheduler for restic backups) as a rootless Podman Quadlet.
 # Installed to ~/.config/containers/systemd/ by `pleiades-setup backrest`.
-# UI: http://localhost:9898   Docs: doc/backup.md
+# UI: http://localhost:9898   Docs: https://nmd03.github.io/pleiades/system/backups/
 
 [Unit]
 Description=Backrest (restic backups)

@@ -1,0 +1,11 @@
+[project]
+name = "pleiades-docs"
+version = "0.1.0"
+description = "Documentation of the Pleiades bootc image, built with Zensical"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "zensical>=0.1.7",
+]

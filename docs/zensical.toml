@@ -1,0 +1,116 @@
+[project]
+# Published on GitHub Pages by .github/workflows/docs.yml
+site_url = "https://nmd03.github.io/pleiades/"
+site_name = "Pleiades"
+site_description = "A Fedora bootc workstation image with Sway, built and signed in CI, updated atomically."
+
+repo_url = "https://github.com/NMD03/pleiades"
+repo_name = "NMD03/pleiades"
+edit_uri = "edit/main/docs/docs/"
+
+nav = [
+    { "Home" = "index.md" },
+
+    { "Getting started" = [
+        { "Installation" = "getting-started/installation.md" },
+        { "First boot" = "getting-started/first-boot.md" },
+        { "Personal configuration" = "getting-started/personal-config.md" },
+    ]},
+
+    { "Desktop" = [
+        { "Overview" = "desktop/index.md" },
+        { "Keyboard shortcuts" = "desktop/shortcuts.md" },
+        { "Monitors" = "desktop/monitors.md" },
+    ]},
+
+    { "System" = [
+        { "Updates and rollback" = "system/updates.md" },
+        { "Signature verification" = "system/signing.md" },
+        { "Releases" = "system/releases.md" },
+        { "Backups" = "system/backups.md" },
+    ]},
+
+    { "Development" = [
+        { "Distrobox" = "development/distrobox.md" },
+        { "Containers and VMs" = "development/containers-and-vms.md" },
+        { "Building the image" = "development/building.md" },
+    ]},
+]
+
+dev_addr = "localhost:8009"
+
+[project.theme]
+favicon = "images/icon.png"
+logo = "images/icon.png"
+language = "en"
+features = [
+  "content.action.edit",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "indigo"
+accent = "deep-orange"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "indigo"
+accent = "deep-orange"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/NMD03/pleiades"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}
