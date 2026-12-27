@@ -40,6 +40,8 @@ DESKTOP_PACKAGES=(
     cargo 
     rust 
     rust-analyzer 
+    clippy
+    rustfmt
     gcc 
     gcc-c++ 
     make 
