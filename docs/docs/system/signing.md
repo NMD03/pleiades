@@ -60,7 +60,7 @@ Source image rejected: None of the signatures were accepted
 
 ## Checking an image by hand
 
-With cosign (e.g. in a distrobox):
+With cosign (included in the image), from a checkout of the repository:
 
 ```bash
 cosign verify --key cosign.pub ghcr.io/nmd03/pleiades:latest

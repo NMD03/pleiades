@@ -25,7 +25,7 @@ keyboard. `Super` is the main modifier key; see
 | Audio | PipeWire, pavucontrol | `Super`+`Shift`+`a` |
 | Passwords and keys | gnome-keyring | unlocked at login, used by apps for stored secrets |
 | Admin prompts | mate-polkit | password dialog when an app needs admin rights |
-| Power profiles | tuned-ppd | see below |
+| Power profiles | tuned, tuned-ppd | see below |
 | Screenshots | grim + slurp | `Super`+`Shift`+`s`, region to the clipboard |
 | Browser | Firefox | |
 
@@ -51,12 +51,12 @@ except when an external monitor is connected (docked).
 ## Power profiles
 
 ```bash
-powerprofilesctl list                                   # * marks the active one
-powerprofilesctl set power-saver|balanced|performance
+tuned-adm active                              # the active profile
+sudo tuned-adm profile powersave              # or balanced, throughput-performance
 ```
 
-`power-saver` gives a laptop noticeably longer battery life; `performance`
-is for compiling, VMs and builds.
+`powersave` gives a laptop noticeably longer battery life;
+`throughput-performance` is for compiling, VMs and builds.
 
 ## Notifications
 

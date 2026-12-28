@@ -50,14 +50,15 @@ Needs `podman` and [`just`](https://just.systems); disk images also need
 | `just build-iso localhost/pleiades dev` | installer ISO from that image: `output/bootiso/install.iso` |
 | `just rebuild-iso localhost/pleiades dev` | both: build the image, then the ISO |
 | `just build-qcow2` / `just run-vm-qcow2` | VM disk image / start it in a local VM |
-| `just lint` | shellcheck on all scripts |
+| `just lint` | shellcheck on all `*.sh` files (not the scripts in `system_files/usr/bin/`) |
 | `just clean` | remove build output (including `output/`) |
 
 !!! info "The tag in ISOs"
 
     The installed system follows `ghcr.io/nmd03/pleiades:<tag>` with the tag
-    you built the ISO with. Only `latest` and `dev` are published there, so
-    build ISOs with one of those two; with any other tag, updates fail.
+    you built the ISO with. Build ISOs with
+    `latest` or `dev`: dated and release tags are published too, but get no
+    regular updates, and with an unpublished tag updates fail.
 
 To boot a local image on an installed system, see
 [Testing a local build](../system/updates.md#testing-a-local-build).

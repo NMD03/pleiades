@@ -18,7 +18,7 @@ them on a new install.
 |---|---|---|
 | workspace names, monitor assignments, app placement, apps started at login | `~/.config/sway/config` | `/etc/sway/config` |
 | monitor layouts | `~/.config/kanshi/config` | none, see [Monitors](../desktop/monitors.md) |
-| launcher entries | `~/.config/kickoff/commands` | `/etc/kickoff/commands` (empty) |
+| launcher entries | `~/.config/kickoff/commands` | `/etc/kickoff/commands` (empty); your file needs your own sway config, with `--from-file ~/.config/kickoff/commands` in `$menu` |
 | Flatpak apps | `~/.config/pleiades/flatpaks` | `/usr/share/pleiades/flatpaks` |
 | lock screen look | `~/.config/gtklock/style.css` | `/etc/xdg/gtklock/style.css` |
 | status bar | `~/.config/i3status/config` | `/etc/xdg/i3status/config` |

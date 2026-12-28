@@ -21,9 +21,9 @@ CI publishes to `ghcr.io/nmd03/pleiades`:
 | Tag | Built from | Changes |
 |---|---|---|
 | `latest` | `main` | on every push to `main` and daily |
-| `YYYYMMDD`, `latest.YYYYMMDD` | `main` | never: snapshot of that day |
+| `YYYYMMDD`, `latest.YYYYMMDD` | `main` | only by another build on the same day |
 | `dev` | `dev` | on every push to `dev` |
-| `dev.YYYYMMDD` | `dev` | never: snapshot of that day |
+| `dev.YYYYMMDD` | `dev` | only by another build on the same day |
 | `1.0.0`, `1.0` | a [release](releases.md) | `1.0.0` never, `1.0` follows 1.0.x |
 
 Use `latest` for daily use, `dev` to test changes before they are merged, and
@@ -109,7 +109,7 @@ follows the new tag. Add `--apply` to reboot right away.
     Without it, the system stops checking signatures for future updates. See
     [Signature verification](signing.md).
 
-A pinned tag (dated or `1.0.0`) never changes, so the system gets no updates
+`1.0.0` never changes, and a dated tag doesn't change after its day, so the system gets no updates
 until you switch back to `latest` or `dev`.
 
 ## Testing a local build
