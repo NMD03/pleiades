@@ -4,8 +4,12 @@ icon: lucide/home
 
 # Pleiades
 
+<div align="center" markdown>
+
 ![Pleiades logo](images/pleiades_logo_light.png#only-light){ width="360" }
 ![Pleiades logo](images/pleiades_logo_dark.png#only-dark){ width="360" }
+
+</div>
 
 **Pleiades is a Fedora-based immutable Linux workstation**, built as a signed
 container image around the [Sway](https://swaywm.org) Wayland compositor and a
@@ -18,7 +22,7 @@ back to the previous version.
     young open star cluster in the constellation Taurus. Its brightest members
     are hot, blue stars that form a tight grouping visible to the unaided eye.
 
-## Choose your path
+## Get started
 
 <div class="grid cards" markdown>
 
