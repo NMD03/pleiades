@@ -48,6 +48,12 @@ LAYERED_PACKAGES=(
     qemu-device-display-virtio-vga # virtual display, used by Incus VMs
     qemu-device-display-virtio-vga-gl # the same with 3D acceleration, for plain QEMU
     qemu-audio-pipewire
+    # Incus starts every VM with SPICE (display, clipboard, USB, sound)
+    qemu-ui-spice-core
+    qemu-char-spice
+    qemu-device-usb-redirect
+    qemu-audio-spice
+    virt-viewer # remote-viewer window for `incus console --type=vga`
     container-selinux
     docker-compose # for `podman compose`, talks to podman.socket
     shadow-utils
