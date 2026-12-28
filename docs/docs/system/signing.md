@@ -17,7 +17,7 @@ CI.
 | private key | repository secret `SIGNING_SECRET`, used by `.github/workflows/build.yml` |
 | public key | [`cosign.pub`](https://github.com/NMD03/pleiades/blob/main/cosign.pub), shipped as `/etc/pki/containers/pleiades.pub` |
 | where to fetch signatures | `/etc/containers/registries.d/pleiades.yaml` |
-| rule: only signed Pleiades images | `/etc/containers/policy.json`, added by `build_files/signing.sh` next to the base image's own rules |
+| rule: only signed Pleiades images | `/etc/containers/policy.json`, written by `build_files/signing.sh`: Fedora's rules plus ours; other registries stay allowed |
 
 The check is done by bootc's container library itself; **cosign is not
 needed** on the installed system. Signatures are stored per image digest, so

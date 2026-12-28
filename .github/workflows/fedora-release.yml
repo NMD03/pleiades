@@ -1,0 +1,47 @@
+# Opens an issue once when a newer Fedora than the one in the Containerfile is
+# released. fedora-bootc:latest always points at the current stable release.
+# Scheduled workflows only run from the main branch.
+name: Check for new Fedora release
+
+on:
+  schedule:
+    - cron: "15 8 * * 1" # Mondays
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    name: Compare Fedora versions
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+
+      - name: Compare and open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          image=quay.io/fedora/fedora-bootc
+          current=$(sed -nE "s|^FROM $image:([0-9]+)$|\1|p" Containerfile)
+          version=$(skopeo inspect --no-tags --format '{{index .Labels "org.opencontainers.image.version"}}' "docker://$image:latest")
+          latest=${version%%.*}
+          if [[ ! $current =~ ^[0-9]+$ || ! $latest =~ ^[0-9]+$ ]]; then
+            echo "::error::could not read the versions (current='$current', latest='$latest')"
+            exit 1
+          fi
+          echo "Containerfile: Fedora $current, latest stable: Fedora $latest"
+          if (( latest <= current )); then exit 0; fi
+
+          title="Upgrade to Fedora $latest"
+          # closed issues count too: closing one means "not now"
+          if gh issue list --state all --limit 500 --json title --jq '.[].title' | grep -qxF "$title"; then
+            echo "Issue already exists"
+            exit 0
+          fi
+          gh issue create --title "$title" --body "Fedora $latest is released, Pleiades is still built on Fedora $current.
+
+          Steps: https://nmd03.github.io/pleiades/development/building/#upgrading-to-a-new-fedora-version"
