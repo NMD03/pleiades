@@ -71,7 +71,7 @@ Proxmox summary (the agent is already in the image).
 - In the installer, tick **Encrypt my data**. Disk encryption can't easily be
   added later; on a laptop you want it.
 - **Graphics:** Intel and AMD work out of the box. **NVIDIA is not
-  supported** by this image (it would need Universal Blue's NVIDIA base image).
+  supported** by this image (its drivers aren't included).
 
 ## After the installation
 

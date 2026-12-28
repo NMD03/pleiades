@@ -29,8 +29,8 @@ atomically and can always roll back to the previous version.
 
 ## How it's built
 
-The [`Containerfile`](./Containerfile) starts from Universal Blue's Fedora-based
-`ghcr.io/ublue-os/base-main` image, copies the defaults from
+The [`Containerfile`](./Containerfile) starts from Fedora's official
+`quay.io/fedora/fedora-bootc` image, copies the defaults from
 [`system_files/`](./system_files/) and runs the scripts in
 [`build_files/`](./build_files/). [GitHub Actions](./.github/workflows/build.yml)
 builds and signs the image and publishes it to
