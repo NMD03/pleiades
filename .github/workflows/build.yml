@@ -5,6 +5,9 @@ on:
     branches:
       - main
       - dev
+    paths-ignore:  # documentation only: built by docs.yml
+      - 'docs/**'
+      - '.github/workflows/docs.yml'
   schedule:
     - cron: '05 10 * * *'  # 10:05am UTC everyday
   push:
@@ -13,6 +16,8 @@ on:
       - dev
     paths-ignore:
       - '**/README.md'
+      - 'docs/**'
+      - '.github/workflows/docs.yml'
   workflow_dispatch:
 
 env:

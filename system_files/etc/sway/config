@@ -24,7 +24,7 @@ set $menu sh -c 'mkdir -p ~/.cache/kickoff && exec kickoff --from-path --from-fi
 
 # Workspaces 1-10. Workspace names, monitor assignments and app placement
 # rules are personal: put them in your own ~/.config/sway/config (dotfiles),
-# see doc/monitors.md.
+# see https://nmd03.github.io/pleiades/getting-started/personal-config/
 set $ws1 1
 set $ws2 2
 set $ws3 3
@@ -228,7 +228,7 @@ exec swayidle -w \
 bindsym $mod+Ctrl+l exec gtklock -d
 bindsym --locked $mod+Shift+n exec sh -c 'if [ "$(dunstctl get-pause-level)" = "0" ]; then dunstify -a sway-system "Notifications" "Disabled" -t 1500; dunstctl set-pause-level 100; else dunstctl set-pause-level 0; dunstify -a sway-system "Notifications" "Enabled" -t 1500; fi'
 
-# Monitors (see doc/monitors.md in the pleiades repo)
+# Monitors (see https://nmd03.github.io/pleiades/desktop/monitors/)
 bindsym $mod+Shift+p exec pleiades-mirror
 bindsym $mod+Shift+m move container to output next
 bindsym $mod+Ctrl+Left focus output left
@@ -272,7 +272,7 @@ bar {
 # ~/.config/sway/config.
 
 # Monitor layouts are personal: kanshi only runs if you have your own profiles
-# in ~/.config/kanshi/config (doc/monitors.md)
+# in ~/.config/kanshi/config (https://nmd03.github.io/pleiades/desktop/monitors/)
 exec_always sh -c '[ -f ~/.config/kanshi/config ] || exit 0; pkill -x kanshi; exec kanshi -c ~/.config/kanshi/config'
 
 include /etc/sway/config.d/*

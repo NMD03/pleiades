@@ -1,40 +1,42 @@
 # Pleiades
 
-The Pleiades, also known as the Seven Sisters or Messier 45 (M45), is a young open star cluster in the constellation Taurus. Its brightest members are hot, blue stars that form a tight grouping visible to the unaided eye.
-
 <p align="center">
   <!-- #gh-*-mode-only follows the GitHub theme; <picture> would follow the OS theme -->
-  <img alt="Pleiades logo" src="./doc/img/pleiades_logo_light.png#gh-light-mode-only" width="400">
-  <img alt="Pleiades logo" src="./doc/img/pleiades_logo_dark.png#gh-dark-mode-only" width="400">
+  <img alt="Pleiades logo" src="./docs/docs/images/pleiades_logo_light.png#gh-light-mode-only" width="400">
+  <img alt="Pleiades logo" src="./docs/docs/images/pleiades_logo_dark.png#gh-dark-mode-only" width="400">
 </p>
 
-Pleiades is a Fedora-based Linux workstation built around the Sway Wayland compositor. It ships a configured desktop, command-line development tools, and support for Flatpak and Incus.
+Pleiades is a Fedora-based immutable Linux workstation, built as a signed
+container image ([bootc](https://bootc-dev.github.io/bootc/)) around the Sway
+Wayland compositor and a terminal-centric development setup. It updates
+atomically and can always roll back to the previous version.
 
-## The Pleiades bootc image
+**Documentation: <https://nmd03.github.io/pleiades/>**
 
-Pleiades distributes its operating system as a bootable container image. The image contains the Linux kernel, system tools, desktop packages, and default configuration. Once installed, Pleiades boots from disk as the machine’s operating system, with its own kernel and systemd. The `bootc` tool pulls updated images from a container registry and stages them for the next reboot. It can also select the previous OS deployment for rollback.
+## Quick start
 
-```mermaid
-flowchart TD
-    A["Universal Blue Fedora base"] --> B["Pleiades image build"]
-    C["Pleiades packages and configuration"] --> B
-    B --> D["Installer ISO"]
-    B --> E["GHCR image tag"]
-    D -->|"Anaconda installs"| F["Pleiades VM disk"]
-    E -->|"bootc stages updates"| F
-```
+1. Get the installer ISO and install it:
+   [Installation](https://nmd03.github.io/pleiades/getting-started/installation/)
+2. Run the per-user setup:
+   [First boot](https://nmd03.github.io/pleiades/getting-started/first-boot/)
 
-## How the image is built
+   ```bash
+   PLEIADES_DOTFILES=https://github.com/<you>/dotfiles pleiades-setup
+   ```
 
-The [`Containerfile`](./Containerfile) starts from Universal Blue’s Fedora-based `ghcr.io/ublue-os/base-main:latest` image. It copies the defaults from [`system_files/`](./system_files/), runs the scripts in [`build_files/`](./build_files/) to install packages and enable services, and checks the result with `bootc container lint`.
+3. Learn the desktop:
+   [Keyboard shortcuts](https://nmd03.github.io/pleiades/desktop/shortcuts/)
 
-[GitHub Actions](./.github/workflows/build.yml) builds the image with Buildah and publishes it to [GitHub Container Registry](https://github.com/NMD03/pleiades/pkgs/container/pleiades). For a fresh installation, `bootc-image-builder` packages the image into an ISO with the Anaconda installer. Once installed, the system gets updates directly from its configured registry tag.
+## How it's built
 
-## Documentation
+The [`Containerfile`](./Containerfile) starts from Universal Blue's Fedora-based
+`ghcr.io/ublue-os/base-main` image, copies the defaults from
+[`system_files/`](./system_files/) and runs the scripts in
+[`build_files/`](./build_files/). [GitHub Actions](./.github/workflows/build.yml)
+builds and signs the image and publishes it to
+[ghcr.io/nmd03/pleiades](https://github.com/NMD03/pleiades/pkgs/container/pleiades).
+Installed systems update from there with signature verification.
 
-- [Desktop environment](./doc/desktop.md)
-- [External monitors and shortcuts](./doc/monitors.md)
-- [First boot setup](./doc/first_boot.md)
-- [Updates, rollback and switching tags](./doc/updates.md)
-- [Distrobox (dev boxes and tools)](./doc/distrobox.md)
-- [Backups](./doc/backup.md)
+See [Building the image](https://nmd03.github.io/pleiades/development/building/)
+for the repository layout and local builds. The documentation's source is in
+[`docs/`](./docs/) ([Zensical](https://zensical.org)).

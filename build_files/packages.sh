@@ -45,7 +45,15 @@ LAYERED_PACKAGES=(
     qemu-img
     qemu-ui-gtk # QEMU window on the desktop
     qemu-ui-opengl
+    qemu-device-display-virtio-vga # virtual display, used by Incus VMs
+    qemu-device-display-virtio-vga-gl # the same with 3D acceleration, for plain QEMU
     qemu-audio-pipewire
+    # Incus starts every VM with SPICE (display, clipboard, USB, sound)
+    qemu-ui-spice-core
+    qemu-char-spice
+    qemu-device-usb-redirect
+    qemu-audio-spice
+    virt-viewer # remote-viewer window for `incus console --type=vga`
     container-selinux
     docker-compose # for `podman compose`, talks to podman.socket
     shadow-utils
@@ -61,7 +69,7 @@ LAYERED_PACKAGES=(
     socat
     steam-devices # udev rules so Steam (Flatpak, optional) can use controllers/VR
     mate-polkit # password prompts for admin actions in the sway session
-    tuned-ppd # power profiles (powerprofilesctl), backed by tuned
+    tuned-ppd # power profiles API for desktop apps, backed by tuned (CLI: tuned-adm)
 )
 
 dnf5 install --setopt=install_weak_deps=False -y "${LAYERED_PACKAGES[@]}"

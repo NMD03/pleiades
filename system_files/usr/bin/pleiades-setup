@@ -7,14 +7,14 @@
 #   pleiades-setup --list       list available steps
 #
 #   PLEIADES_DOTFILES=<git url> pleiades-setup   also clone and apply your dotfiles
-#                                                (a Makefile repo, see doc/first_boot.md)
+#                                                (a Makefile repo, see https://nmd03.github.io/pleiades/getting-started/personal-config/)
 #
 # Every step is safe to re-run: it checks first and skips work already done.
 #
 # Adding a step:
 #   1. write a function named step_<name>
 #   2. add <name> to STEPS (runs by default, order matters) or OPTIONAL_STEPS
-#   3. document it in doc/first_boot.md
+#   3. document it in docs/docs/getting-started/first-boot.md
 
 set -euo pipefail
 
@@ -131,7 +131,7 @@ step_distrobox() {
     done
 }
 
-# Backrest backup UI as a rootless Quadlet (see doc/backup.md)
+# Backrest backup UI as a rootless Quadlet (see https://nmd03.github.io/pleiades/system/backups/)
 step_backrest() {
     local unit="$HOME/.config/containers/systemd/backrest.container"
     if [[ -f "$unit" ]]; then
