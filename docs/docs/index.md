@@ -67,7 +67,7 @@ operating system is a **container image** built in CI from this repository:
 
 ```mermaid
 flowchart TD
-    A["Universal Blue base-main<br/>(Fedora Atomic + codecs, tools)"] --> B["Pleiades image build<br/>(GitHub Actions)"]
+    A["Fedora bootc base image<br/>(kernel, systemd, bootc)"] --> B["Pleiades image build<br/>(GitHub Actions)"]
     C["Pleiades packages<br/>and configuration"] --> B
     B -->|signed with cosign| E["ghcr.io/nmd03/pleiades<br/>:latest, :dev, :1.0.0"]
     B --> D["Installer ISO"]
@@ -85,10 +85,12 @@ flowchart TD
 
 ## Built on
 
-- [Fedora](https://fedoraproject.org) 45: packages and kernel
+- [Fedora](https://fedoraproject.org) 45: packages, kernel and the
+  `fedora-bootc` base image
 - [bootc](https://bootc-dev.github.io/bootc/): image-based installs and updates
-- [Universal Blue](https://universal-blue.org) `base-main`: Fedora Atomic plus
-  multimedia codecs, hardware support and tools like `ujust`
+- [Universal Blue](https://universal-blue.org): `ujust` and the automatic
+  update timers
+- [negativo17](https://negativo17.org): multimedia codecs and video acceleration
 - [Sway](https://swaywm.org), [greetd](https://git.sr.ht/~kennylevinsen/greetd),
   [gtklock](https://github.com/jovanlanik/gtklock),
   [kanshi](https://sr.ht/~emersion/kanshi/): the desktop

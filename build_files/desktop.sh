@@ -42,6 +42,9 @@ DESKTOP_PACKAGES=(
     rust-analyzer 
     clippy
     rustfmt
+    rust-src
+    rust-doc
+    rust-gdb
     gcc 
     gcc-c++ 
     make 
